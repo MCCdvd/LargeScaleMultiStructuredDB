@@ -1,4 +1,9 @@
 ﻿classDiagram
+    class Material {
+        Supplier
+        Batch
+        Arrival
+    }
     class Standard_Product {
         name
         description
@@ -49,6 +54,7 @@
         decision
         date
     }
+    Material "1" -- "0..*" Actual_Product : MadeOf
     Standard_Product "1" -- "0..*" Actual_Product : Instance
     Standard_Product "0..*" -- "1" Order : Request
     Actual_Product "1" -- "0..*" Machine : requires
