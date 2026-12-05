@@ -1,8 +1,8 @@
 ﻿classDiagram
     class Material {
-        Supplier
-        Batch
-        Arrival
+        supplier
+        batch
+        arrivalDate
     }
     class Standard_Product {
         name
@@ -13,6 +13,8 @@
     }
     class Order {
         orderNumber
+        customer
+        date
         quantity
         expectedPallets
         okProductsPallets
@@ -21,51 +23,40 @@
     }
     class Pallet {
         palletId
-        sequentialNumber
-        preparationTimestamp
+        date
         canCount
         status
+        decision
+        decisionDate
     }
-    class Sample {
-        sampleId
-        methodType
-        collectionDate
-        origin
-    }
-    class Measurement_Executed {
-        characteristic
-        value
-        UOM
-        origin
-        date
-    }
-    class Quality_Measurement {
+class Measurement {
+        machineId
         UOM
         lowerAcceptable
         upperAcceptable
+        lowerInternal
+        upperInternal
     }
-    class Machine {
-        component
+    class Sample {
+        date
+        value
     }
     class Batch {
         number
     }
-    class QualityEvaluation {
-        decision
-        date
+    class Request {
+        quantity
     }
     Material "1" -- "0..*" Actual_Product : MadeOf
     Standard_Product "1" -- "0..*" Actual_Product : Instance
-    Standard_Product "0..*" -- "1" Order : Request
-    Actual_Product "1" -- "0..*" Machine : requires
-    Machine "1" -- "0..*" Quality_Measurement : computes
-    Quality_Measurement "1" -- "0..*" Measurement_Executed : check
+    Standard_Product "1" -- "1" Request
+    Request "0..*" -- "1" Order
+    Actual_Product "1" -- "0..*" Measurement : requires
     Actual_Product "1" -- "0..*" Pallet : packagedIn
     Actual_Product "1" -- "0..*" Batch : Part of
     Batch "1..2" -- "1" Pallet
     Actual_Product "1" -- "0..*" Order : concerns
     Order "1" -- "0..*" Pallet : comprises
     Pallet "1" -- "0..*" Sample : checkedVia
-    Sample "1" -- "1..*" Measurement_Executed : contains
-    Pallet "1" -- "0..*" QualityEvaluation : receives
-    QualityEvaluation "0..*" -- "1..*" Sample : uses
+    Sample "1" -- "1..*" Measurement : contains
+    
