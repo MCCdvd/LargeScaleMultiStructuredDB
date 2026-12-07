@@ -1,139 +1,56 @@
 ================================================================================
-RIEPILOGO COMPLETO PIPELINE DATABASE (FE_DB -> BE_DB -> PF_DB -> ORDINI -> PDF)
-Progetto Java: Creazione_Database | Ambiente: Windows, JDK 27, IntelliJ IDEA, Maven
+RIEPILOGO COMPLETO PIPELINE DATABASE (ROW MATERIAL - ORDINI FE_DB -> BE_DB -> PDF)
 ================================================================================
 
-1. PANORAMICA DEL FLUSSO (ARCHITETTURA A STADI)
+1. PANORAMICA DEL FLUSSO 
 --------------------------------------------------------------------------------
 La pipeline modella una linea produttiva a stadi successivi con tracciabilita
 end-to-end dei dati e dei lotti/pallet:
 
-  [FE_DB] (MongoDB)          -> Dati grezzi / semilavorati iniziali (cupper01_samples)
-     |
-     |  Ritardo: +30 minuti
-     |  Politica: FIFO (First-In, First-Out)
-     v
-  [BE_DB] (MongoDB)          -> Campioni spray e semilavorati WET_Cans (be_spray_samples)
-     |
-     |  Politica: FIFO rigoroso
-     |  Raggruppamento: gruppi da 968 cans per pallet
-     |  Tempo preparazione pallet: ~3 minuti per pallet
-     v
-  [PF_DB] (MongoDB)          -> Pallet prodotto finito (pallets)
-     |
-     |  Verifica manuale CQ (stato OK / KO + iniezione note, analisi, foto, docs)
-     |  Solo i pallet OK alimentano il conteggio/tracciatura degli ordini approvati
-     v
-  [Ordini] (SQL / MySQL)     -> Gestione ordini, pallet previsti vs OK, riferimenti cert.
-     |
-     v
-  [cert_ordine.pdf]          -> Certificato di qualita e tracciabilita per ordine
+Raw_Material, Il magazzino del Raw_Material viene caricato su una collection di MongoDb, generando coils con le            seguenti caratteristiche: 
+      - 3 fornitori differenti: COIL_A, COIL_B, COIL_C.
+      - I coil avranno il loro batch concodice alfanumerico: COIL_A_AA....COIL_A_C5, COIL_B_ER.... COIL_B_6Y, COIL_C_BB....COIL_LO. Ogni Batch avrà un numero casuale di coils compreso tra 1 e 3, quindi l'identificativo finale del coil sarà del tipo: COIL_A_DR_01 
+      - Ogni coil Generato avrà un Peso_Coil variabile in modo randomico tra 1100 kg e 1400 kg. Anche la messa in produzione del coil sarà randomica.   
 
+CUPPER: (Redis)          -> semilavorati iniziali (COIL_cupper01_samples)
+La cupper produce le cups. Ogni cup ha un Peso_Cup = 12 gr. il  numero di cups per coil sarà dato dalla formula Peso_Coil/(Peso_Cup *1,1) dove 1.1 rappresenta lo scarto medio dato dalla geometria dello stampo pressa.
+La cupper ha 15 stazioni (quindi avremo per ogni battuta pressa (400 battute pressa per minuto) la produzione di CUP_01 ...... Cup_15. 
+La grandezza misurata è CUP_01_top_wal_x_y_z_t, dove x,y,z,t sono i valori misurati di top wall. 
+Come generare i dati:
+- frequenza di campionamento: 1 campione per ogni stazione ogni minuto
+- misure lette: variano tra 1.95 e 2.05 mm. ciascuna cupper01_xx_top_wal_x_y_z_t avrà valori di x, y, z, t, tali che il valore medio è compreso tra 1,97 e 2,03, il processo deve generare una varianza tale che il processo è 6sigma e la lettura superiore e inferiore restano all'interno dei limiti di processo indicati. il valore medio delle cupper01_xx_top_wal_x_y_z_t varia nel corso della generazione dei dati ma resta nei vincoli delle singole cupper01_01_top_wal_x_y_z_t e nei limiti 1.95 e 2.05 mm
+Politica del flusso: Le cups prodotte (misurate o non misurate) entrato in un distributore. il tempo di permanenza di ciascuna cups è randomico, restano nel distributore tra i 10 minuti e i 30 minuti. 
+Vincolo: Al cambio coil, per tenere i lotti separati, viene svuotato il distributore. 
+Vincolo: Redis tiene in memoria la produzione degli ultimi 30 minuti, non sono necessarie politiche di duplicazione su disco inquanto il dato ha valore statistico per definire la qualità del coil e lo scarto di processo, ma non ha impatto sulla sicurezza alimentare del consumatore finale.
 
-2. DETTAGLIO DATABASE E VINCOLI OPERATIVI
---------------------------------------------------------------------------------
+Body Maker (Redis). 
+Ingresso: dati provenienti da cupper. le cups entrano in modo randomico nelle 18 Body Makers. velocità produzione per bm 350 cpm  
+Uscita: Wet Can. Wet_Can_01....Wet_Can_18
+Creazione dati DB. Ogni BM ha un sistema di misura automatico a campione con frequenza di campionamento di 10 lattine/minuto. Ogni wet can viene misurata in 4 punti posti a 90 gradi, la misura generata è Wet_can_XX_x_y_z_t, dove xyzt sono valori compresi tra 0,155 e 0,135 mm.
+Vincoli: 
+- presi i punti a 180° la somma delle due misure deve essere 0,280 mm quindi x+z=0,280 mme y+t=0,280 mm.
+- distribuzione delle misure: la misura su singola BM del centro della misura deve essere distribuita attorno a 0.140 mm +- 0.005 mm. La varianza deve essere tale da mantenere le misure interne ai vingoli iniziali (0.155, 0.135 mm). Simulare fuori specifica (dovuti a posizione centro misura errato o a causa di distribuzione sigma molto elevata) tali che l'intero reparto delle 18 bm sia in specifica per il 95% dei campioni misurati. Variare quanto sopra all'interno delle BM in modo randomico.
+- Nel caso vengano misurate wet can prodotte da cup misurate durante la precedente fase, l'informazione totale della wet can dovrà contenere anche l'informazione precedente: Wet_can_XX_x_y_z_t_
 
-A) FE_DB (MongoDB)
-- Collection principale: cupper01_samples (verificati 480 documenti).
-- Ruolo: acquisizione/campionamento iniziale di linea (es. misure semilavorati
-  come Top_Wall_Wet_Can_1..9).
+DECORATOR
 
-B) BE_DB (MongoDB)
-- Collection principale: be_spray_samples (verificati 810 documenti).
-- Vincolo temporale: ritardo di +30 minuti rispetto a FE_DB
-  (es. primo record FE a 2026-11-22T17:14:00Z -> primo record BE a 2026-11-22T17:44:00Z).
-- Vincolo di ordinamento: FIFO (i primi dati entrati/prodotti sono i primi elaborati).
-- Struttura tipica di un documento in be_spray_samples:
-  * line: es. "BE_Line01"
-  * minuteIndex: indice progressivo del minuto (es. 0, 1, 2, ...)
-  * timestamp: istante del campione BE (ISO-8601 UTC)
-  * beDelayMinutes: 30
-  * orderPolicy: "FIFO"
-  * semifinishedType: "WET_Cans"
-  * sprayThikDistrSpecMgSm: { min: 3, max: 4, center: 3.5 }
-  * canSprayMeansMgSm: medie per Can_Spray_1 .. Can_Spray_5
-  * WET_Cans: oggetto con Can_Spray_1 .. Can_Spray_5, ciascuno con:
-      - wetCan (es. "Wet_Can_01")
-      - sourceField (es. "Top_Wall_Wet_Can_1")
-      - thicknessMm
-      - feTimestamp
-      - beTimestamp
-  * Spray_thik_distr: valori numerici per Can_Spray_1 .. Can_Spray_5 (in mg/sm).
-- Soglie di controllo qualita' spray (esempio/riferimento):
-  * Fascia specifica nominale: [3.0, 4.0] mg/sm (centro 3.5 mg/sm).
-  * Semi-ampiezza di riferimento: 0.50 mg/sm rispetto al centro 3.5.
+Nel momento in cui le Wet_can vengono lavorate nei due decorator, acquisiscono il brand e le caratteristiche previste nell'ordine in esecuzione. I dati degli ordini sono presenti nella collection ordini presenti in mongo DB. La collection ordini raccoglie, per ciascun ordini, le seguenti informazioni: Cliente, tipo lattina, quantità richiesta, data richiesta.
 
-C) PF_DB (MongoDB)
-- Collection principale: pallets.
-- Vincolo di ordinamento: FIFO rigoroso da BE_DB (ordinamento per timestamp e
-  minuteIndex crescenti): i primi dati in BE_DB sono i primi in PF_DB.
-- Vincolo di dimensione pallet: blocchi fino a 968 cans per pallet (l'ultimo
-  pallet puo' avere meno di 968 cans se il resto della divisione per 968 non e' zero).
-- Numerazione progressiva: palletProgressivo = 1, 2, 3, ...
-- Tempo di preparazione: circa 3 minuti per pallet (usato per calcolare il
-  timestamp di preparazione del singolo pallet).
-- Formato obbligatorio della chiave pallet:
-    numeroOrdine:palletNProgressivo:timestampPreparazione:stato
-  Esempio:
-    ORD-2026-001:1:2026-11-22T17:47:00Z:PENDING
-    (dopo verifica CQ: ORD-2026-001:1:2026-11-22T18:10:00Z:OK oppure ...:KO)
-- Stato del pallet: OK oppure KO (in fase iniziale di sola preparazione DB puo'
-  partire come PENDING in attesa della verifica dell'addetto al Controllo Qualita').
-- Iniezione manuale CQ su PF_DB: l'addetto CQ puo' aggiungere manualmente note/
-  commenti, esiti di analisi precedenti, selezioni manuali e riferimenti/percorsi
-  a foto o altri documenti tecnici.
+Velocità: Due decorator, 3000 cpm ciascuno.    
+Non vengono generati controlli automatici in questa fase. Le lattine entrano nei Decorator ed escono tutte con il valore virtuale Deco_Can_01_Rif_Ordine_XXXXXXXX o Deco_Can_02_Rif_Ordine_XXXXXXXX, i numeri XXXXXXXX sono progressivi e vanno da 1 al numero di lattine previste nell'ordine in esecuzione. I valori attribuiti durante i controlli precedenti restano legati alle lattine. quindi si aggiungono.
+Le lattine dopo la decorazione entrano in un nuovo distributore, dal quale passano alle macchine LSM. AL raggiungimento delle lattine previste in ordine, di fermano i decorator fino allo svuotamento completo della linea (ultima lattina pallettizzata e ordine chiuso dal CQ). A questo punto riparte la produzione dei Decorator con il nuovo ordine.
+Per Ognuna delle 14 LSM (velocità 350 cpm) vengono effettuati 5 campioni ogni minuto di produzione. Per Ogni campione vengono misurati 4 punti. Le misure sono la distribuzione della lacca, espressa in gr/mq, rilevata con sensore ottico. il valore che può assumere è: nominale 4 gr/mq, valori limiti per accettabilità: 4,5 - 3,5. ciascuna macchina ha distribuzione di tipo gaussiano. simulare le misure in modo tale che, nel 5% dei casi totali, la distribuzione si spancia o di sposta il valore medio, e quindi escono lattine con valore fuori tolleranza. Le misure attribuite saranno del tipo: DEC_Y_LSM_XX_x_y_z_t, dove Y è il numero del decorator che ha prodotto la lattina, quindi y può assumere il valore 1 o 2; XX è il numero della lsm che ha prodotto la lattina, può assumere valore tra 01 e 14. x y z t sono le letture della distribuzione della lacca, come indicato precedentemente.
+Dall'uscita delle LSM le lattine seguono la logica FIFO, questo permette di tracciare il pallet su cui la lattina verrà inserita. Le lattine, pur mischiandosi sui pallet, avranno la tendenza a rimanere clusterizzate, quindi le prime 7 LSM finiranno per il 90% delle volte sul pallettizzatore 1, le ultim 7 slm finiranno sul pallettizzatore 2. 
+LE lattine conservano i valori di tutte le misure effettuate precedentemente. Questi valori, ancora gestiti in redis, vengono salvati in MongoDB al momento dell'attribuzione del pallet di appartenenza. Il progressivo dei pallet è del tipo: Pal_y_RifOrdine_XXXX. A questo punto avremo document embedded con la seguente struttura: Ordine, row materiale, misure cups, wet, decorator(1 o 2), LSM, pall(1 o 2). 
+Pallettizzazione:
+due pallettizzatori. Ogni pallet continere 9680 lattine, distribuite come indicato precedentemnte. 
 
-D) Ordini (Database SQL - MySQL)
-- Database: Ordini (connessione JDBC su localhost:3306).
-- Tabella principale ordini:
-  * numero_ordine (PK, es. VARCHAR(64))
-  * descrizione (VARCHAR(255))
-  * quantita (INT - quantita' totale prevista / unita' ordine)
-  * pallet_previsti (INT - es. ceil(quantita / 968))
-  * pallet_prodotti_ok (INT - quanti pallet sono realmente prodotti e con stato OK)
-  * data_inserimento_ordine (DATETIME)
-  * data_chiusura_ordine (DATETIME NULL)
-  * stato (VARCHAR(32))
-  * riferimento_certificato (VARCHAR(255) NULL)
-- Tabella di tracciatura pallet associata (es. pallet_ordine / pallet_ok_tracciatura):
-  * collega numero_ordine, pallet_progressivo, chiave_pallet (UNIQUE), cans_count,
-    timestamp_preparazione / data_verifica_cq, stato e note/operatore CQ.
-- Vincolo fondamentale: quando un pallet riceve stato OK, viene salvato/conteggiato
-  nel database Ordini tra i pallet prodotti con esito OK.
-
-E) cert_ordine.pdf (Certificato Qualita e Tracciabilita)
-- Generato per ciascun ordine come cert_ordine.pdf.
-- Contiene:
-  * numero d'ordine, pallet previsti vs pallet realmente prodotti con stato OK;
-  * estremi del certificato qualitativo emesso dal CQ;
-  * chi ha deliberato i pallet (operatore/responsabile CQ) e data/ora;
-  * commenti del CQ, analisi precedenti, selezioni manuali ed eventuali foto o
-    altri documenti (inclusi riferimenti e/o immagini incorporate nel PDF).
-
-
-3. NOTE PRATICHE E TRUCCHI PER APPRENDERE E RICORDARE FACILMENTE I DATI
+NOTE PRATICHE 
 --------------------------------------------------------------------------------
 1) Regola d'oro dei 3 numeri chiave:
-   - "+30 min"  = ritardo da FE_DB a BE_DB.
-   - "968 cans" = capienza massima di un pallet in PF_DB.
+   - "+30 min"  = ritardo da Cup a BM.
+   - "+30 min" = ritardo da BM a Decorator.
+   - "+ 5 min" = ritardo da Decorator a LSM.
+   - "+5min" = ritardo da LSM a pal. 
+   - "9680 cans" = capienza massima di un pallet in PF_DB.
    - "+3 min"   = tempo indicativo di preparazione di un pallet per il timestamp.
-
-2) Come leggere la chiave del pallet in un colpo d'occhio:
-   [numeroOrdine] : [palletNProgressivo] : [timestampVerifica/Preparazione] : [OK/KO/PENDING]
-   Divisa dai due punti (:): 4 pezzi in ordine fisso -> Ordine, Numero progressivo,
-   Data/Ora, Stato.
-
-3) Differenza tra i due database NoSQL e quello SQL:
-   - MongoDB (FE_DB, BE_DB, PF_DB): documenti flessibili e gerarchici, ottimi per
-     storicizzare misure per canale (Can_Spray_1..5), semilavorati (WET_Cans),
-     liste di cans dentro il pallet e allegati/note CQ.
-   - SQL (Ordini): tabelle strutturate e relazioni (chiave primaria/esterna),
-     ideali per contare con precisione pallet previsti vs pallet OK per ordine
-     e collegare il riferimento a cert_ordine.pdf.
-
-4) Checklist rapida per verificare lo stato del sistema:
-   - In mongosh: non mettere il punto e virgola dopo "show dbs"; per script
-     lunghi usare un file .js con "mongosh ... --file script.js" o load("...").
-   - In Java / IntelliJ: se compare "No suitable driver found for jdbc:mysql://...",
-     controllare che mysql-connector-j (es. 9.7.0 o 8.1.0 in .m2) sia nel
-     pom.xml e nel classpath della Run Configuration / modulo.
