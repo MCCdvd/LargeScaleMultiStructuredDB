@@ -87,7 +87,8 @@
       "lowerAcceptable": 0.135,
       "upperAcceptable": 0.155,
       "lowerInternal": 0.138,
-      "upperInternal": 0.152
+      "upperInternal": 0.152,
+      "samplePercentage": 1
     }
   ]
 }
