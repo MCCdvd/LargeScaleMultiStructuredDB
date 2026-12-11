@@ -13,7 +13,7 @@
 
 ## Slide 3 - Actors (~ one slide per actor)
 - Mock-ups for each actors main functional requirements
-- Farhan
+- Farhan DONE
 
 ### Slide 4 - DataSet description
 - Non-public info
@@ -24,7 +24,7 @@
 - Davide
 
 ### Slide 5 - UML diagram (max 2 slides)
-- Farhan
+- Farhan IN PROGRESS
 
 ### Slide 6 - Application non-funcitonal requirements
 - non functional requirements
