@@ -6,7 +6,6 @@
 
 ## History of out/within limits samples from a supplier
 
-
-### M4 — Full pallet traceability
+## Full pallet traceability
 **Query:** Trace a pallet end-to-end: order → actual product → material → batch → samples → measurements → decision.  
 **What it does:** Follows UML links from one `palletId` and returns the full chain for audits / certificates.
