@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CanTrack - UI Mockups</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div style="min-height: 100vh; background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); padding: 48px 24px;">
+    <div style="max-width: 900px; margin: 0 auto;">
+      
+      <!-- Header -->
+      <div style="text-align: center; margin-bottom: 48px;">
+        <div style="display: inline-flex; align-items: center; justify-content: center; width: 72px; height: 72px; background: var(--accent); border-radius: 20px; margin-bottom: 24px; box-shadow: 0 20px 40px rgba(99, 102, 241, 0.3);">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+            <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+            <path d="M2 17l10 5 10-5"/>
+            <path d="M2 12l10 5 10-5"/>
+          </svg>
+        </div>
+        <h1 style="font-size: 36px; font-weight: 700; color: white; margin-bottom: 8px; letter-spacing: -1px;">CanTrack</h1>
+        <p style="color: #94a3b8; font-size: 16px;">Can Manufacturing Traceability System</p>
+        <p style="color: #64748b; font-size: 14px; margin-top: 4px;">UI Development Preview</p>
+      </div>
+      
+      <!-- Cards -->
+      <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-bottom: 32px;">
+        
+        <a href="login.html" style="text-decoration: none;">
+          <div style="background: white; border-radius: 12px; padding: 24px; transition: all 0.2s; cursor: pointer; border: 1px solid transparent;" onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 20px 40px rgba(0,0,0,0.2)';" onmouseout="this.style.transform=''; this.style.boxShadow='';">
+            <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 12px;">
+              <div style="width: 48px; height: 48px; background: #0f172a; border-radius: 12px; display: flex; align-items: center; justify-content: center;">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                  <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/>
+                  <polyline points="10 17 15 12 10 7"/>
+                  <line x1="15" x2="3" y1="12" y2="12"/>
+                </svg>
+              </div>
+              <div>
+                <div style="font-weight: 600; font-size: 16px; color: #0f172a;">Login Page</div>
+                <div style="font-size: 13px; color: #64748b;">User authentication</div>
+              </div>
+            </div>
+            <p style="font-size: 13px; color: #64748b; margin: 0;">Customer & Manager sign-in with role selection</p>
+          </div>
+        </a>
+
+        <a href="customer_dashboard.html" style="text-decoration: none;">
+          <div style="background: white; border-radius: 12px; padding: 24px; transition: all 0.2s; cursor: pointer;" onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 20px 40px rgba(0,0,0,0.2)';" onmouseout="this.style.transform=''; this.style.boxShadow='';">
+            <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 12px;">
+              <div style="width: 48px; height: 48px; background: #6366f1; border-radius: 12px; display: flex; align-items: center; justify-content: center;">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                  <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/>
+                  <circle cx="12" cy="7" r="4"/>
+                </svg>
+              </div>
+              <div>
+                <div style="font-weight: 600; font-size: 16px; color: #0f172a;">Customer Dashboard</div>
+                <div style="font-size: 13px; color: #64748b;">Coca-Cola Inc. view</div>
+              </div>
+            </div>
+            <p style="font-size: 13px; color: #64748b; margin: 0;">Orders, OK% trends, quality reports, activity feed</p>
+          </div>
+        </a>
+
+        <a href="manager_dashboard.html" style="text-decoration: none;">
+          <div style="background: white; border-radius: 12px; padding: 24px; transition: all 0.2s; cursor: pointer;" onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 20px 40px rgba(0,0,0,0.2)';" onmouseout="this.style.transform=''; this.style.boxShadow='';">
+            <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 12px;">
+              <div style="width: 48px; height: 48px; background: #8b5cf6; border-radius: 12px; display: flex; align-items: center; justify-content: center;">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                  <rect width="7" height="9" x="3" y="3" rx="1"/>
+                  <rect width="7" height="5" x="14" y="3" rx="1"/>
+                  <rect width="7" height="9" x="14" y="12" rx="1"/>
+                  <rect width="7" height="5" x="3" y="16" rx="1"/>
+                </svg>
+              </div>
+              <div>
+                <div style="font-weight: 600; font-size: 16px; color: #0f172a;">Manager Dashboard</div>
+                <div style="font-size: 13px; color: #64748b;">Factory overview</div>
+              </div>
+            </div>
+            <p style="font-size: 13px; color: #64748b; margin: 0;">Live KPIs, supplier analysis, machine status</p>
+          </div>
+        </a>
+
+        <a href="pallet_trace.html" style="text-decoration: none;">
+          <div style="background: white; border-radius: 12px; padding: 24px; transition: all 0.2s; cursor: pointer;" onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 20px 40px rgba(0,0,0,0.2)';" onmouseout="this.style.transform=''; this.style.boxShadow='';">
+            <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 12px;">
+              <div style="width: 48px; height: 48px; background: #22c55e; border-radius: 12px; display: flex; align-items: center; justify-content: center;">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                  <circle cx="11" cy="11" r="8"/>
+                  <path d="m21 21-4.35-4.35"/>
+                </svg>
+              </div>
+              <div>
+                <div style="font-weight: 600; font-size: 16px; color: #0f172a;">Pallet Traceability</div>
+                <div style="font-size: 13px; color: #64748b;">Full chain tracking</div>
+              </div>
+            </div>
+            <p style="font-size: 13px; color: #64748b; margin: 0;">Supplier → Batch → Pallet → Order → Customer</p>
+          </div>
+        </a>
+
+        <a href="production_machine.html" style="text-decoration: none;">
+          <div style="background: white; border-radius: 12px; padding: 24px; transition: all 0.2s; cursor: pointer;" onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 20px 40px rgba(0,0,0,0.2)';" onmouseout="this.style.transform=''; this.style.boxShadow='';">
+            <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 12px;">
+              <div style="width: 48px; height: 48px; background: #f97316; border-radius: 12px; display: flex; align-items: center; justify-content: center;">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                  <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+                </svg>
+              </div>
+              <div>
+                <div style="font-weight: 600; font-size: 16px; color: #0f172a;">Production Machine</div>
+                <div style="font-size: 13px; color: #64748b;">M-001 interface</div>
+              </div>
+            </div>
+            <p style="font-size: 13px; color: #64748b; margin: 0;">Live counters, pallet creation, job progress</p>
+          </div>
+        </a>
+
+        <a href="qc_machine.html" style="text-decoration: none;">
+          <div style="background: white; border-radius: 12px; padding: 24px; transition: all 0.2s; cursor: pointer;" onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 20px 40px rgba(0,0,0,0.2)';" onmouseout="this.style.transform=''; this.style.boxShadow='';">
+            <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 12px;">
+              <div style="width: 48px; height: 48px; background: #059669; border-radius: 12px; display: flex; align-items: center; justify-content: center;">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                  <path d="m9 12 2 2 4-4"/>
+                </svg>
+              </div>
+              <div>
+                <div style="font-weight: 600; font-size: 16px; color: #0f172a;">QC Station</div>
+                <div style="font-size: 13px; color: #64748b;">Quality inspection</div>
+              </div>
+            </div>
+            <p style="font-size: 13px; color: #64748b; margin: 0;">Sample measurements, pass/fail, time series data</p>
+          </div>
+        </a>
+
+      </div>
+
+      <!-- Tech Stack -->
+      <div style="background: rgba(255,255,255,0.05); border-radius: 12px; padding: 24px; border: 1px solid rgba(255,255,255,0.1);">
+        <div style="font-size: 12px; font-weight: 600; color: #64748b; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 12px;">Technology Stack</div>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+          <span style="padding: 6px 14px; background: rgba(99, 102, 241, 0.2); color: #a5b4fc; border-radius: 6px; font-size: 13px; font-weight: 500;">MongoDB</span>
+          <span style="padding: 6px 14px; background: rgba(239, 68, 68, 0.2); color: #fca5a5; border-radius: 6px; font-size: 13px; font-weight: 500;">Redis</span>
+          <span style="padding: 6px 14px; background: rgba(34, 197, 94, 0.2); color: #86efac; border-radius: 6px; font-size: 13px; font-weight: 500;">Node.js</span>
+          <span style="padding: 6px 14px; background: rgba(249, 115, 22, 0.2); color: #fdba74; border-radius: 6px; font-size: 13px; font-weight: 500;">Express</span>
+          <span style="padding: 6px 14px; background: rgba(255, 255, 255, 0.1); color: #94a3b8; border-radius: 6px; font-size: 13px; font-weight: 500;">HTML/CSS</span>
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <p style="text-align: center; color: #475569; font-size: 13px; margin-top: 32px;">
+        Large Scale & Multi-Structured Database Project · FMCG Can Manufacturing
+      </p>
+    </div>
+  </div>
+</body>
+</html>

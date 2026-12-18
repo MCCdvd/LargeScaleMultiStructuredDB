@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Production Machine M-001 - CanTrack</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body style="background: #0f172a;">
+  <!-- Machine Header -->
+  <div class="machine-header">
+    <div class="machine-id">M-001</div>
+    <div class="machine-line">Production Line A · 330ml Classic Can</div>
+    <div class="status-pill">
+      <span class="pulse"></span>
+      RUNNING
+    </div>
+  </div>
+
+  <div style="background: var(--bg); min-height: calc(100vh - 200px);">
+    <div class="page" style="max-width: 1200px; margin: 0 auto;">
+      
+      <!-- Live Counter -->
+      <div class="card" style="margin-bottom: 24px; text-align: center;">
+        <div class="card-body" style="padding: 48px 24px;">
+          <div style="font-size: 72px; font-weight: 700; letter-spacing: -4px; color: var(--text); line-height: 1;">1,247</div>
+          <div style="font-size: 14px; color: var(--text-muted); margin-top: 8px;">Cans Produced Today</div>
+          <div style="display: flex; justify-content: center; gap: 48px; margin-top: 32px;">
+            <div>
+              <div style="font-size: 28px; font-weight: 700; color: #22c55e;">98.1%</div>
+              <div style="font-size: 12px; color: var(--text-muted);">OK Rate</div>
+            </div>
+            <div style="width: 1px; background: var(--border);"></div>
+            <div>
+              <div style="font-size: 28px; font-weight: 700;">42</div>
+              <div style="font-size: 12px; color: var(--text-muted);">Speed/min</div>
+            </div>
+            <div style="width: 1px; background: var(--border);"></div>
+            <div>
+              <div style="font-size: 28px; font-weight: 700;">2h 15m</div>
+              <div style="font-size: 12px; color: var(--text-muted);">Runtime</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Current Job -->
+      <div class="card" style="margin-bottom: 24px; border-left: 4px solid var(--accent);">
+        <div class="card-header">
+          <span class="card-title">Current Production Job</span>
+          <span class="badge badge-info"><span class="badge-dot"></span>In Progress</span>
+        </div>
+        <div class="card-body">
+          <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-bottom: 24px;">
+            <div>
+              <div style="font-size: 12px; color: var(--text-muted); margin-bottom: 4px;">Order ID</div>
+              <div style="font-weight: 600; font-family: monospace; color: var(--accent);">ORD-2024-1847</div>
+            </div>
+            <div>
+              <div style="font-size: 12px; color: var(--text-muted); margin-bottom: 4px;">Customer</div>
+              <div style="font-weight: 500;">Coca-Cola Inc.</div>
+            </div>
+            <div>
+              <div style="font-size: 12px; color: var(--text-muted); margin-bottom: 4px;">Product</div>
+              <div style="font-weight: 500;">330ml Classic Can</div>
+            </div>
+            <div>
+              <div style="font-size: 12px; color: var(--text-muted); margin-bottom: 4px;">Batch</div>
+              <div style="font-weight: 500; font-family: monospace;">BAT-2024-1234</div>
+            </div>
+          </div>
+          <div>
+            <div style="display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 13px;">
+              <span style="color: var(--text-secondary);">Progress: 42,000 / 50,000 units</span>
+              <span style="font-weight: 600;">84%</span>
+            </div>
+            <div class="progress" style="height: 12px;">
+              <div class="progress-bar" style="width: 84%; background: linear-gradient(90deg, var(--accent) 0%, #a855f7 100%);"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Two Column -->
+      <div class="grid grid-2" style="margin-bottom: 24px;">
+        <!-- Current Pallet -->
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">Current Pallet</span>
+            <span class="badge badge-warning"><span class="badge-dot"></span>Filling</span>
+          </div>
+          <div class="card-body" style="text-align: center; padding: 32px 24px;">
+            <div style="font-size: 32px; font-weight: 700; letter-spacing: -1px; color: var(--accent); margin-bottom: 4px;">PLT-2024-5848</div>
+            <div style="color: var(--text-muted); font-size: 13px; margin-bottom: 24px;">Creating pallet...</div>
+            <div>
+              <div style="display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 13px;">
+                <span>847 / 1,000 units</span>
+                <span style="font-weight: 600;">85%</span>
+              </div>
+              <div class="progress">
+                <div class="progress-bar" style="width: 85%;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent Pallets -->
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">Completed Pallets</span>
+            <button class="btn btn-secondary btn-sm">View all</button>
+          </div>
+          <div class="card-body" style="padding: 12px 20px;">
+            <div style="display: flex; flex-direction: column; gap: 8px;">
+              <div style="display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; background: var(--bg); border-radius: 8px;">
+                <div>
+                  <div style="font-weight: 600; font-family: monospace; font-size: 13px;">PLT-2024-5847</div>
+                  <div style="font-size: 11px; color: var(--text-muted);">14:32 · 1,000 units</div>
+                </div>
+                <span class="badge badge-success">98.5%</span>
+              </div>
+              <div style="display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; background: var(--bg); border-radius: 8px;">
+                <div>
+                  <div style="font-weight: 600; font-family: monospace; font-size: 13px;">PLT-2024-5846</div>
+                  <div style="font-size: 11px; color: var(--text-muted);">14:15 · 1,000 units</div>
+                </div>
+                <span class="badge badge-success">99.2%</span>
+              </div>
+              <div style="display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; background: var(--bg); border-radius: 8px;">
+                <div>
+                  <div style="font-weight: 600; font-family: monospace; font-size: 13px;">PLT-2024-5845</div>
+                  <div style="font-size: 11px; color: var(--text-muted);">13:58 · 1,000 units</div>
+                </div>
+                <span class="badge badge-success">97.8%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Machine Controls -->
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">Machine Controls</span>
+        </div>
+        <div class="card-body">
+          <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+            <button class="btn btn-accent">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect width="6" height="6" x="4" y="4"/>
+                <rect width="6" height="6" x="14" y="4"/>
+                <rect width="6" height="6" x="4" y="14"/>
+                <rect width="6" height="6" x="14" y="14"/>
+              </svg>
+              Complete Pallet
+            </button>
+            <button class="btn btn-secondary">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect width="4" height="16" x="6" y="4"/>
+                <rect width="4" height="16" x="14" y="4"/>
+              </svg>
+              Pause Machine
+            </button>
+            <button class="btn btn-secondary">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+              </svg>
+              Change Batch
+            </button>
+            <button class="btn" style="background: #ef4444; color: white; border-color: #ef4444;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"/>
+                <rect width="6" height="6" x="9" y="9"/>
+              </svg>
+              Emergency Stop
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Back Link -->
+      <div style="text-align: center; padding: 32px;">
+        <a href="manager_dashboard.html" class="btn btn-secondary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="m15 18-6-6 6-6"/>
+          </svg>
+          Back to Dashboard
+        </a>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
