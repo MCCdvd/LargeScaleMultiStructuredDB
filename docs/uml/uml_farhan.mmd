@@ -19,21 +19,18 @@
         batch
         arrivalDate
     }
-    class Standard_Product {
+    class Product {
         name
         description
     }
-    class Actual_Product {
+    class Product {
         id
     }
     class Order {
         orderNumber
         date
         quantity
-        expectedPallets
-        okProductsPallets
         status
-        minimumPallets
     }
     class Pallet {
         palletId
@@ -43,7 +40,7 @@
         decision
         decisionDate
     }
-class Measurement {
+class Sensor {
         machineId
         type
         UOM
@@ -51,32 +48,26 @@ class Measurement {
         upperAcceptable
         lowerInternal
         upperInternal
-        samplePercentage
+        measurementPercentage
     }
-    class Sample {
+    class Measurement {
         date
         value
     }
     class Batch {
         number
     }
-    class Request {
-        quantity
-    }
     User <|-- Customer
     User <|-- Manager
     Customer "1" -- "0..*" Order : places
     Manager "0..1" -- "0..*" Pallet : decides
-    Material "1..*" -- "0..*" Actual_Product : MadeOf
-    Standard_Product "1" -- "0..*" Actual_Product : Instance
-    Standard_Product "1" -- "1" Request
-    Request "0..*" -- "1" Order
-    Standard_Product "1" -- "0..*" Measurement : requires
-    Actual_Product "0..*" -- "1" Pallet : packagedIn
-    Actual_Product "0..*" -- "1" Batch : Part of
+    Material "1..*" -- "0..*" Product : MadeOf
+    Product "0..*" -- "1" Order
+    Product "1" -- "0..*" Sensor : requires
+    Product "0..*" -- "1" Batch : Part of
     Batch "1..2" -- "1" Pallet
-    Actual_Product "0..*" -- "1" Order : concerns
-    Actual_Product "1" -- "0..*" Sample
+    Product "0..*" -- "1" Order : concerns
+    Batch "1" -- "0..*" Measurement
     Order "1" -- "0..*" Pallet : comprises
-    Sample "0..*" -- "1" Measurement : contains
+    Measurement "0..*" -- "1" Sensor : contains
     
