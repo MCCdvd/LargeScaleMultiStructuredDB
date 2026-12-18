@@ -4,14 +4,14 @@
 
 ## 1. What was wrong before (professor)
 
-- Missing **users**
+- Missing **users** DONE
 - Queries too simple (missing aggregations)
-    - new query: 5 couples (Supplier-Measurement) that produced more defects during last month (+ avg & stdev)
+    - new query: 5 couples (Supplier-Measurement) that produced more defects during last month (+ avg & stdev) DONE
 - UML Class Diagram issues
-    - remove pallet -> sample
-    - measurement missing type
-    - 1..* materials
-    - explain batch-pallet
+    - remove pallet -> sample DONE
+    - measurement missing type DONE
+    - 1..* materials DONE
+    - explain batch-pallet TODO in documentation
 - Redis
     - avoid slowing down MongoDB with majority policy
     - 3-2-1 policy has 1 of the 3 servers in another city and we must allow mongo to operate with that as one of the servers
@@ -27,3 +27,9 @@
 |------|---------|
 | `docs/actors/actor_customer_login.png` | Customer login → my orders + create order |
 | `docs/actors/actor_manager_login.png` | Manager login → aggregations (customer %, supplier QC, live status, trace) |
+
+## What to do (and how does it)
+
+
+### Data 
+- 

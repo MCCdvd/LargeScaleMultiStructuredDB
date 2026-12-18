@@ -1,5 +1,19 @@
 ﻿classDiagram
     direction LR
+    class User {
+        userId
+        username
+        password
+        email
+    }
+    class Customer {
+        companyName
+        address
+    }
+    class Manager {
+        employeeId
+        department
+    }
     class Material {
         supplier
         batch
@@ -14,7 +28,6 @@
     }
     class Order {
         orderNumber
-        customer
         date
         quantity
         expectedPallets
@@ -32,6 +45,7 @@
     }
 class Measurement {
         machineId
+        type
         UOM
         lowerAcceptable
         upperAcceptable
@@ -49,7 +63,11 @@ class Measurement {
     class Request {
         quantity
     }
-    Material "1" -- "0..*" Actual_Product : MadeOf
+    User <|-- Customer
+    User <|-- Manager
+    Customer "1" -- "0..*" Order : places
+    Manager "0..1" -- "0..*" Pallet : decides
+    Material "1..*" -- "0..*" Actual_Product : MadeOf
     Standard_Product "1" -- "0..*" Actual_Product : Instance
     Standard_Product "1" -- "1" Request
     Request "0..*" -- "1" Order
@@ -60,6 +78,5 @@ class Measurement {
     Actual_Product "0..*" -- "1" Order : concerns
     Actual_Product "1" -- "0..*" Sample
     Order "1" -- "0..*" Pallet : comprises
-    Pallet "1" -- "0..*" Sample : checkedVia
     Sample "0..*" -- "1" Measurement : contains
     
