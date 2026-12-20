@@ -1,73 +1,88 @@
 ﻿classDiagram
     direction LR
     class User {
-        userId
-        username
-        password
-        email
+        Int userId
+        String username
+        String password
+        String email
     }
     class Customer {
-        companyName
-        address
+        String companyName
+        String address
     }
     class Manager {
-        employeeId
-        department
+        Int employeeId
+        String department
     }
-    class Material {
-        supplier
-        batch
-        arrivalDate
-    }
-    class Product {
-        name
-        description
+    class MaterialBatch {
+        String batch
+        String type
+        String supplier
+        DateTime arrivalDate
     }
     class Product {
-        id
+        Int id
+        String name
+        String description
+        List~String~ requiredMaterials
     }
     class Order {
-        orderNumber
-        date
-        quantity
-        status
+        Int orderNumber
+        DateTime date
+        Int quantity
+        String status
     }
     class Pallet {
-        palletId
-        date
-        canCount
-        status
-        decision
-        decisionDate
+        String palletId
+        DateTime date
+        Int canCount
+        String status
+        String decision
+        DateTime decisionDate
     }
-class Sensor {
-        machineId
-        type
-        UOM
-        lowerAcceptable
-        upperAcceptable
-        lowerInternal
-        upperInternal
-        measurementPercentage
+    class SensorSpec {
+        String machineId
+        String machineType
+        String measurementType
+        String stage
+        String UOM
+        Double lowerAcceptable
+        Double upperAcceptable
+        Double lowerInternal
+        Double upperInternal
+        Double measurementPercentage
     }
     class Measurement {
-        date
-        value
+        DateTime date
+        Double value
     }
     class Batch {
-        number
+        Int number
+        DateTime startDate
+        DateTime endDate
+        String status
     }
     User <|-- Customer
     User <|-- Manager
     Customer "1" -- "0..*" Order : places
-    Manager "0..1" -- "0..*" Pallet : decides
-    Material "1..*" -- "0..*" Product : MadeOf
-    Product "0..*" -- "1" Order
-    Product "1" -- "0..*" Sensor : requires
-    Product "0..*" -- "1" Batch : Part of
-    Batch "1..2" -- "1" Pallet
-    Product "0..*" -- "1" Order : concerns
-    Batch "1" -- "0..*" Measurement
+    Product "1" -- "0..*" Order : concerns
     Order "1" -- "0..*" Pallet : comprises
-    Measurement "0..*" -- "1" Sensor : contains
-    
+    Manager "0..1" -- "0..*" Pallet : decides
+    Batch "1..2" -- "1..*" Pallet : packagedIn
+    Batch "0..*" -- "1..*" MaterialBatch : madeFrom
+    Batch "1" -- "0..*" Measurement : evaluatedBy
+    Product "1" -- "0..*" SensorSpec : requires
+    SensorSpec "1" -- "0..*" Measurement : produces
+
+    %% Styling: MongoDB (dark green) vs Redis live -> MongoDB archive (dark red)
+    style User fill:#1B4332,stroke:#52B788,stroke-width:2px,color:#F1FAEE
+    style Customer fill:#1B4332,stroke:#52B788,stroke-width:2px,color:#F1FAEE
+    style Manager fill:#1B4332,stroke:#52B788,stroke-width:2px,color:#F1FAEE
+    style Product fill:#1B4332,stroke:#52B788,stroke-width:2px,color:#F1FAEE
+    style MaterialBatch fill:#1B4332,stroke:#52B788,stroke-width:2px,color:#F1FAEE
+    style SensorSpec fill:#1B4332,stroke:#52B788,stroke-width:2px,color:#F1FAEE
+    style Order fill:#1B4332,stroke:#52B788,stroke-width:2px,color:#F1FAEE
+
+    style Pallet fill:#6B1118,stroke:#FF6B6B,stroke-width:2px,color:#FFF5F5
+    style Batch fill:#6B1118,stroke:#FF6B6B,stroke-width:2px,color:#FFF5F5
+    style Measurement fill:#6B1118,stroke:#FF6B6B,stroke-width:2px,color:#FFF5F5
