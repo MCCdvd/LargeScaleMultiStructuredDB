@@ -11,4 +11,4 @@
 **Query:** Trace a pallet end-to-end: order → actual product → material → batch → samples → measurements → decision.  
 **What it does:** Follows UML links from one `palletId` and returns the full chain for audits / certificates.
 
-## 5 couples (Supplier-Measurement) that produced more defects during last month (+ avg & stdev)
+## couples (Supplier-Measurement) that produced more defects during last month (+ avg & stdev)
