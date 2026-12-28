@@ -74,7 +74,7 @@
     Batch "1" -- "0..*" Measurement : evaluatedBy
     Product "1" -- "0..*" SensorSpec : requires
     SensorSpec "1" -- "0..*" Measurement : produces
-    Pallet "1" -- "0..*" Measurement : tested
+    Pallet "1..*" -- "0..*" Measurement : tested
 
     %% Styling: MongoDB (dark green) vs Redis live -> MongoDB archive (dark red)
     style User fill:#1B4332,stroke:#52B788,stroke-width:2px,color:#F1FAEE

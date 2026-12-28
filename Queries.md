@@ -1,14 +1,25 @@
 # Queries
 
-## History of percentage of pallets sent that were within limits for a specific customer
+## Main Aggregations
 
-## History of out/within limits samples from a supplier
+### 1. History of percentage of pallets sent within limits for a specific customer
+
+### 2. Top `(Supplier, Measurement)` pairs producing the most defects during the last month (+ avg & stdDev)
+
+### 3. Material Batch Recall & Impact Assessment
+
+---
+
+## Possible Additions
+
+### 4. Process Drift & Safety Margin ($C_{pk}$) per Product and SensorSpec
+
+### 5. Customer Order Fulfillment & Lead-Time Analytics
+
+### 6. QC Decision Bottleneck & Manager Workload Audit
+
+### 7. Full Pallet Traceability
+`Not an aggregation (operational lookup)`
+
+### 8. History of out/within-limits measurements from a supplier
 `same concept as Q1`
-
-## Full pallet traceability
-`Not a aggregation, too easy`
-
-**Query:** Trace a pallet end-to-end: order → actual product → material → batch → samples → measurements → decision.  
-**What it does:** Follows UML links from one `palletId` and returns the full chain for audits / certificates.
-
-## couples (Supplier-Measurement) that produced more defects during last month (+ avg & stdev)
