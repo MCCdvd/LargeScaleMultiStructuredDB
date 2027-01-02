@@ -36,9 +36,10 @@ What we want to model
 - Trace materials used to product sold
 - Real-time production data acquisition
 - Quality control evaluation
+`TODO` check with My-Adiba Documentation @Farhan
 
 #### Non-fancitonal requirements
-`TODO`
+`TODO` @Farhan
 
 ### UML Class Diagram
 - Green for the document DB saved data
@@ -47,31 +48,30 @@ What we want to model
 ### Data Models
 
 #### Document DB Collections
-`TODO` "copy" @"Document design.md"
+`TODO` "copy" @"Document design.md" @Farhan
 
 #### In-memory DB Structure
-`TODO` "copy" @"Document design.md"
+`TODO` "copy" @"Document design.md" @Emilio
 
 ### Distributed DB Design
 
 #### Replicas
-`TODO` read/write/volumes
+`TODO` read/write/volumes @Davide
 
 #### Sharding
-`TODO`
+`TODO` @davide
 
 #### Inter DB Consistency
-`TODO`
+`TODO` @Emilio
 
 ## Implementation
-
-`TODO` ALL OF IT
+`TODO` ALL OF IT @Emilio
 
 
 ## Most Relevant Queries
 
 ### Mongo DB Queries
-`TODO` write and explain queries
+`TODO` write and explain queries @Farhan
 
 ### Redis queries
 none?
