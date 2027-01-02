@@ -1,0 +1,1 @@
+When creating or editing documentation in `docs/`, read and strictly follow `docs/DOC_PROMPT.md`.
